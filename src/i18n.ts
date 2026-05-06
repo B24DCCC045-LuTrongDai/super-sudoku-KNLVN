@@ -7,6 +7,7 @@ import de from "./locales/de.json";
 import it from "./locales/it.json";
 import pt from "./locales/pt.json";
 import zh from "./locales/zh.json";
+import vi from "./locales/vi.json";
 
 export enum Language {
   EN = "en",
@@ -16,6 +17,7 @@ export enum Language {
   IT = "it",
   PT = "pt",
   ZH = "zh",
+  VI = "vi",
 }
 
 export const LANGUAGE_TRANSLATIONS: Record<Language, string> = {
@@ -26,9 +28,19 @@ export const LANGUAGE_TRANSLATIONS: Record<Language, string> = {
   [Language.IT]: "Italiano",
   [Language.PT]: "Português",
   [Language.ZH]: "中文",
+  [Language.VI]: "Tiếng Việt",
 };
 
-export const LANGUAGES = [Language.EN, Language.FR, Language.ES, Language.DE, Language.IT, Language.PT, Language.ZH];
+export const LANGUAGES = [
+  Language.EN,
+  Language.FR,
+  Language.ES,
+  Language.DE,
+  Language.IT,
+  Language.PT,
+  Language.ZH,
+  Language.VI,
+];
 
 // Detect browser language and return a supported language
 const getBrowserLanguage = (): Language => {
@@ -37,9 +49,9 @@ const getBrowserLanguage = (): Language => {
     return savedLang as Language;
   }
 
-  const browserLang = navigator.language.split("-")[0].toLowerCase();
+    const browserLang = navigator.language.split("-")[0].toLowerCase();
   const supportedLang = Object.values(Language).find((lang) => lang === browserLang);
-  return supportedLang || Language.EN;
+  return supportedLang || Language.VI;
 };
 
 i18n.use(initReactI18next).init({
@@ -51,6 +63,7 @@ i18n.use(initReactI18next).init({
     [Language.IT]: {translation: it},
     [Language.PT]: {translation: pt},
     [Language.ZH]: {translation: zh},
+    [Language.VI]: {translation: vi},
   },
   lng: getBrowserLanguage(),
   fallbackLng: Language.EN,

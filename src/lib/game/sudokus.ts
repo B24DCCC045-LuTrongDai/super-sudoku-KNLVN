@@ -58,10 +58,15 @@ export function getSudokusPaginated(collection: Collection, page: number = 0, pa
     };
   }
 
-  const rawLines = collection.sudokusRaw.split("\n");
+  const rawLines = collection.sudokusRaw.split(/\r?\n/);
   const sudokus: SudokuRaw[] = [];
 
-  for (const line of rawLines.slice(startIndex, endIndex)) {
+  for (const rawLine of rawLines.slice(startIndex, endIndex)) {
+    const line = rawLine.trim();
+    if (!line) {
+      continue;
+    }
+
     const sudoku = parseSudoku(line);
     const solved = solve(sudoku);
     const result = {

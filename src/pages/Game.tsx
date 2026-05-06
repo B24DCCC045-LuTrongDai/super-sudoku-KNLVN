@@ -279,31 +279,7 @@ const SettingsAndInformation = () => {
               {t("show_occurrences")}
             </Checkbox>
           </div>
-        </div>
-        <div>
-          <h2 className="text-3xl font-bold text-white">{t("about")}</h2>
-          <p className="text-white">
-            {t("about_text")}{" "}
-            <a target="_blank" className="underline" href="https://github.com/TN1ck/super-sudoku" rel="noreferrer">
-              Github
-            </a>
-            .{" "}
-            <a href="https://tn1ck.com" target="_blank" className="hover:underline" rel="noreferrer">
-              {t("created_by")}
-            </a>
-            {t("report_issue")}{" "}
-            <a
-              target="_blank"
-              className="underline"
-              href="https://github.com/TN1ck/super-sudoku/issues"
-              rel="noreferrer"
-            >
-              Github
-            </a>
-            .
-          </p>
-        </div>
-      </div>
+        </div></div>
     </div>
   );
 };
@@ -757,3 +733,4 @@ const Game = () => {
 };
 
 export default Game;
+

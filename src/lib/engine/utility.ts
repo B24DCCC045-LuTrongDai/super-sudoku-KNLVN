@@ -87,11 +87,13 @@ export function stringifySudoku(grid: SimpleSudoku) {
 }
 
 export function parseSudoku(sudoku: string): SimpleSudoku {
+  const normalizedSudoku = sudoku.replace(/\r/g, "").trim();
+
   // Handle multi-line format with underscores (for tests)
-  if (sudoku.includes("\n")) {
-    const lines = sudoku.split("\n").filter((line) => line.trim() !== "");
+  if (normalizedSudoku.includes("\n")) {
+    const lines = normalizedSudoku.split("\n").filter((line) => line.trim() !== "");
     if (lines.length !== 9) {
-      throw new Error(`Wrong number of lines! Only 9 allowed: ${sudoku}`);
+      throw new Error(`Wrong number of lines! Only 9 allowed: ${normalizedSudoku}`);
     }
     return lines.map((line) => {
       const characters = line.split("");
@@ -112,13 +114,13 @@ export function parseSudoku(sudoku: string): SimpleSudoku {
   }
 
   // Handle single string format (for production)
-  if (sudoku.length !== 9 * 9) {
+  if (normalizedSudoku.length !== 9 * 9) {
     throw new Error(
-      `The input data is incorrect, only 81 characters allowed, but found ${sudoku.length} characters. Input: ${sudoku}`,
+      `The input data is incorrect, only 81 characters allowed, but found ${normalizedSudoku.length} characters. Input: ${normalizedSudoku}`,
     );
   }
 
-  for (const char of sudoku) {
+  for (const char of normalizedSudoku) {
     if (["0"].concat(SUDOKU_NUMBERS.map((n) => String(n))).indexOf(char) < 0) {
       throw new Error(`The input data is incorrect, only 0-9 allowed, but found ${char}`);
     }
@@ -126,17 +128,17 @@ export function parseSudoku(sudoku: string): SimpleSudoku {
 
   const lines = [];
   for (let i = 0; i < 9; i++) {
-    lines.push(sudoku.slice(i * 9, (i + 1) * 9));
+    lines.push(normalizedSudoku.slice(i * 9, (i + 1) * 9));
   }
 
   if (lines.length !== 9) {
-    throw new Error(`Wrong number of lines! Only 9 allowed: ${sudoku}`);
+    throw new Error(`Wrong number of lines! Only 9 allowed: ${normalizedSudoku}`);
   }
 
   return lines.map((line) => {
     const characters = line.split("");
     if (characters.length !== 9) {
-      throw new Error(`Wrong number of characters in line! Only 9 allowed: ${line} - ${sudoku}`);
+      throw new Error(`Wrong number of characters in line! Only 9 allowed: ${line} - ${normalizedSudoku}`);
     }
     return characters.map((c) => {
       const number = c === "0" ? 0 : Number(c);
